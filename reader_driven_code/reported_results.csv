@@ -7,6 +7,7 @@ table,experiment,condition,n,metric,value,unit
 5,topic_discovery,reader_directed,270,mean_target_topic_proportion,46.47,percent
 5,form_discovery,baseline,172,mean_target_inclination,0.810,score
 5,form_discovery,reader_directed,172,mean_target_inclination,0.849,score
+6,catalog_extension,before_vs_after_reintroduction,270,stability_of_existing_suitability_scores,Unchanged within numerical precision,qualitative
 6,catalog_extension,reintroduced,270,profiles_with_reintroduced_book_in_top_10,245,count
 6,catalog_extension,reintroduced,270,profiles_with_reintroduced_book_in_top_10,90.74,percent
 7,evidence_traceability,source_and_context,240,located_and_appropriate,240,count
