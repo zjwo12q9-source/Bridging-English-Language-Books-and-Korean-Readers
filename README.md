@@ -1,12 +1,12 @@
 # Bridging English-Language Books and Korean Readers
 
-**A Reader-Driven Recommendation Model through Text Analysis** — DH2027 supplementary code and aggregate results.
+**A Cross-Cultural Recommendation Model Based on Textual Analysis and Reader Profiling** — DH2027 supplementary code and aggregate results.
 
 ## Scope
 
 This package presents the reading-suitability scoring rules and pilot evaluation procedures described in the conference abstract (Tables 4–7). The code operates on derived numerical features and reader preference inputs supplied independently by the user. It is not a corpus-building or data-acquisition pipeline.
 
-The published aggregate results are in `reported_results.csv`. The demonstration inputs are entirely synthetic and are **not** sampled from the research participants, books, annotations, or original evaluation judgments. Running the demonstration checks the analysis procedures; it does not regenerate the reported empirical numbers. The study corpus, its reconstruction keys and participant-level data are not distributed. No claim of full empirical reproducibility is made for this package.
+The aggregate results reported in the conference submission are provided in `reported_results.csv`. The demonstration inputs are entirely synthetic and are **not** sampled from the research participants, books, annotations, or original evaluation judgments. Running the demonstration checks the analysis procedures; it does not regenerate the reported empirical numbers. The study corpus, its reconstruction keys and participant-level data are not distributed. No claim of full empirical reproducibility is made for this package.
 
 ## Run
 
@@ -50,13 +50,13 @@ The language score combines a target-range score and an upper-limit-only score (
 
 `pooled_ndcg` takes ordered top-ten lists for each model and a single rater's 0–2 judgments for the union of those lists. IDCG is computed within the rated pool for each reader, with exponential gain `2**rel - 1` and logarithmic discount `log2(rank + 1)`. Incomplete pools, insufficient top-ten lists and zero-IDCG cases are excluded rather than imputed. The abstract reports four held-out profiles and 92 rated pairs. This evaluates ranking suitability within the assessed pool, not actual reading success.
 
-### Goal-directed discovery and catalog extensibility — Tables 5–6
+### Model responsiveness and catalog extensibility — Tables 5–6
 
 Both pilots use cultural-distance suitability in place of the knowledge-specific culture combination. `discovery` accepts explicitly specified requests and calculates mean top-k target-topic share or target narrative inclination for baseline and modified preferences. `catalog_extension` compares retained-book suitability scores and counts readers whose expanded top-k contains at least one reintroduced book; the input feature basis and normalization bounds must remain fixed. These routines implement the documented comparison design and scoring rules; the exact study request selection procedure, original candidate eligibility list, original data split and historical execution settings are not supplied or verified here. The synthetic exercise is therefore not a rerun of the original 270/172-profile or 192-book pilots. Extension of previously analyzed books does not demonstrate analysis of unseen works.
 
 ### LLM annotation — Table 7
 
-`agreement` expects paired human, general LLM and protocol-guided LLM ordinal scores for each excerpt-feature combination. It reports exact agreement and MAE overall and by feature using complete paired observations. `evidence_traceability` aggregates human judgments of source location and contextual appropriateness; it does not replace contextual review with automatic quote matching. The original assessment used 240 quotation checks and six excerpts across five features (30 paired decisions). The package does not distribute the excerpts, prompts containing source text, human/LLM rating rows, or the source-location keys. The qualitative criteria are supplied separately without source-text examples. No independent repeatability or work-level validity claim follows from these pilots.
+`agreement` expects paired human, general LLM and protocol-guided LLM ordinal scores for each excerpt-feature combination. It reports exact agreement and MAE overall and by feature using complete paired observations. `evidence_traceability` aggregates human judgments of source location and contextual appropriateness; it does not replace contextual review with automatic quote matching. The evidence traceability evaluation examined 240 supporting quotations from 120 annotations across 24 books. Separately, the human–LLM agreement evaluation used six excerpts across five textual features (30 paired decisions). The package does not distribute the excerpts, prompts containing source text, human/LLM rating rows, or the source-location keys. The qualitative criteria are supplied separately without source-text examples. No independent repeatability or work-level validity claim follows from these pilots.
 
 ## Data access and limitations
 
